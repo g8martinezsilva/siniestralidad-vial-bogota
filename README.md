@@ -54,7 +54,7 @@ flowchart LR
 
 ```text
 siniestralidad-vial-bogota/
-├── docs/                  # Documento del proyecto (copia del .tex de letX)
+├── docs/                  # Informe del proyecto (main.tex)
 │   ├── main.tex
 │   └── propuestas.md      # Propuestas preventivas (OE6)
 ├── data/
@@ -66,6 +66,7 @@ siniestralidad-vial-bogota/
 │   ├── carga.py           # Lectura de la base del SIMUR (.xlsx o .zip con CSV)
 │   ├── diccionario.py     # Diccionario de variables
 │   ├── corredores.py      # Corredor a partir de la dirección y top 10
+│   ├── longitudes.py      # Longitud de los corredores (Malla Vial Integral)
 │   ├── depuracion.py      # Limpieza, trazabilidad y variables derivadas
 │   ├── preparar.py        # OE1: etapas 1 a 3 de punta a punta
 │   ├── descriptivo.py     # OE2: frecuencias, tasas por km y cruces
@@ -96,6 +97,9 @@ python -m venv .venv && source .venv/bin/activate   # En Windows: .venv\Scripts\
 pip install -r requirements.txt
 
 # 2. La base del SIMUR ya viene en data/raw/datos.zip (ver data/README.md)
+
+# Opcional: volver a medir la longitud de los corredores (necesita conexión)
+python -m siniestralidad.longitudes
 
 # 3. Construir la base de análisis (OE1)
 python -m siniestralidad.preparar
@@ -132,7 +136,7 @@ python -m streamlit run src/siniestralidad/app.py
 
 ## 🔎 Resultados principales
 
-- **H1:** los siniestros no se reparten según la longitud de los corredores (χ² = 623,7; w = 0,415). La Carrera 10, la NQS y la Calle 6 tienen muchos más de los esperados.
+- **H1:** los siniestros no se reparten según la longitud de los corredores (χ² = 345,9; w = 0,309, con longitudes de la Malla Vial Integral de Bogotá). La Carrera 10 y la NQS tienen muchos más de los esperados, y la Séptima muchos menos.
 - **H2:** la gravedad depende de la franja (V = 0,10) y del tipo de día (V = 0,09). Las noches de fin de semana tienen más siniestros con muertos (7,4 % frente a 5,2 %).
 - **H3:** con motocicleta, el 96 % de los siniestros tiene víctimas, frente al 85 % sin ella (razón de momios 4,26).
 - **Perfiles:** 7 perfiles con K-means; el de atropellos es el más grave (11,5 % con muertos). DBSCAN encuentra 62 zonas densas; la mayor es la Carrera 10 con Calle 1 (73 siniestros).
@@ -148,20 +152,11 @@ python -m streamlit run src/siniestralidad/app.py
 | **OE3** Contraste de hipótesis | H1, H2 y H3 | ✅ Se rechaza H0 en las tres |
 | **OE4** Perfiles de siniestralidad | K-means y DBSCAN | ✅ 7 perfiles y 62 zonas densas |
 | **OE5** Reglas de asociación | FP-Growth | ✅ 217 reglas y 10 interpretadas |
-| **OE6** Tablero e informe | Tablero con 5 vistas y propuestas preventivas | ✅ Tablero y 4 propuestas; falta pasarlas al documento |
+| **OE6** Tablero e informe | Tablero con 5 vistas y propuestas preventivas | ✅ Tablero y 4 propuestas, incluidas en el informe |
 
 ## 🌿 Ramas
 
-Cada objetivo se desarrolla en su propia rama y entra a `main` con un pull request cuando sus entregables están listos.
-
-| Rama | Objetivo |
-|---|---|
-| `oe1-base-de-datos` | OE1 |
-| `oe2-descriptivo` | OE2 |
-| `oe3-hipotesis` | OE3 |
-| `oe4-clustering` | OE4 |
-| `oe5-reglas-asociacion` | OE5 |
-| `oe6-tablero-informe` | OE6 |
+Los objetivos se desarrollaron en ramas por objetivo; ahora el trabajo se integra directamente en `main`.
 
 ## 📚 Datos
 

@@ -153,7 +153,7 @@ horarios, días y tipos de actor vial muestran comportamientos
 recurrentes.
 
 Bogotá no es la excepción. El Anuario de Siniestralidad Vial 2024
-reportó más de 12 mil siniestros viales y 565 víctimas fatales. Los
+\citep{sdm2024} reportó más de 12 mil siniestros viales y 565 víctimas fatales. Los
 motociclistas representaron el 47,3 \% de las personas fallecidas, los
 sábados y viernes concentraron la mayor proporción de muertes (18,8 \% y
 18,1 \%), la franja de mayor registro fue entre las 10:00 p.~m. y las
@@ -190,10 +190,11 @@ pueden identificarse mediante técnicas de minería de datos?
 \end{quote}
 
 Para responderla, el documento revisa primero lo que se sabe sobre el
-tema en el estado del arte, de donde surgen las hipótesis. Luego plantea los
-objetivos, describe en la metodología cómo se contrastarán las hipótesis
-y con qué datos, y finalmente presenta en el desarrollo el avance de la
-ejecución.
+tema en el estado del arte, de donde surgen las hipótesis. Luego plantea
+los objetivos, describe en la metodología cómo se contrastarán las
+hipótesis y con qué datos, presenta en el desarrollo los resultados de
+cada fase, los interpreta en conjunto en el análisis de resultados y
+cierra con las conclusiones.
 
 \clearpage
 \hypertarget{estado-del-arte}{%
@@ -296,10 +297,10 @@ elementos; un valor mayor que 1 indica una asociación superior a la
 esperada). Una regla no demuestra que un factor cause el accidente;
 solo indica que una combinación ocurre con frecuencia en los registros.
 
-Culajay Sandoval (2025) ofrece un antecedente latinoamericano: en
-Guatemala aplica Apriori y FP-Growth, K-means y modelos supervisados
-sobre registros históricos, e identifica asociaciones entre hora, día y
-mes con la necesidad de hospitalización. Bejar Gladkowski (2023), por su
+\citet{davila2024} ofrece un antecedente latinoamericano: en
+Guatemala aplica Apriori, K-means y árboles de decisión a 10.722
+registros de accidentes de 2022, e identifica asociaciones entre la
+franja horaria y la hospitalización de las personas involucradas. Bejar Gladkowski (2023), por su
 parte, desarrolla un análisis predictivo de accidentes en Madrid. Ambos
 muestran que estas técnicas pueden extenderse a la predicción, una
 posibilidad que este proyecto deja como ampliación posterior.
@@ -461,8 +462,11 @@ otras ciudades o periodos.
 \hypertarget{hipuxf3tesis}{%
 \subsection{Hipótesis}\label{hipuxf3tesis}}
 
-Las tres ideas de la síntesis del estado del arte se
-formulan como hipótesis estadísticas, cada una con su prueba.
+La hipótesis general plantea que los siniestros registrados en 2024 en
+los diez corredores seleccionados presentan patrones espaciales,
+temporales y diferencias según la participación de motocicletas. Esta
+proposición se operacionaliza en tres hipótesis sustantivas y cuatro
+contrastes estadísticos: H1, H2a, H2b y H3.
 
 \textbf{H1. Concentración espacial.}
 \begin{itemize}
@@ -478,17 +482,29 @@ formulan como hipótesis estadísticas, cada una con su prueba.
   proporcionales a la longitud de cada corredor.
 \end{itemize}
 
-\textbf{H2. Franja horaria y gravedad.}
+\textbf{H2a. Franja horaria y gravedad.}
 \begin{itemize}
 \tightlist
 \item
   $H_0$: la gravedad del siniestro (solo daños, con heridos o con
-  muertos) es independiente de la franja horaria y del tipo de día
+  muertos) es independiente de la franja horaria.
+\item
+  $H_1$: existe asociación entre la franja horaria y la gravedad del
+  siniestro.
+\item
+  Prueba: chi-cuadrado de independencia, con V de Cramér como tamaño del
+  efecto.
+\end{itemize}
+
+\textbf{H2b. Tipo de día y gravedad.}
+\begin{itemize}
+\tightlist
+\item
+  $H_0$: la gravedad del siniestro es independiente del tipo de día
   (entre semana o fin de semana).
 \item
-  $H_1$: la gravedad depende de la franja horaria y del tipo de día; las
-  noches de fin de semana presentan mayor proporción de siniestros
-  graves.
+  $H_1$: existe asociación entre el tipo de día y la gravedad del
+  siniestro.
 \item
   Prueba: chi-cuadrado de independencia, con V de Cramér como tamaño del
   efecto.
@@ -507,43 +523,90 @@ formulan como hipótesis estadísticas, cada una con su prueba.
   momios con intervalo de confianza del 95 \%.
 \end{itemize}
 
-Se rechaza $H_0$ cuando el p-valor es menor que 0,05, con corrección de
-Bonferroni por realizar varias pruebas. Como en una base grande casi
-cualquier diferencia resulta significativa, cada resultado se interpreta
-junto con su tamaño del efecto (V de Cramér: 0,1 pequeño, 0,3 mediano y
-0,5 grande).
+En los cuatro contrastes principales (H1, H2a, H2b y H3) se controla el
+error familiar mediante Bonferroni: con $\alpha=0{,}05$, se rechaza
+$H_0$ si el p-valor ajustado es menor que 0,05, equivalente a comparar
+cada p-valor sin ajustar con 0,0125. Las comparaciones complementarias
+se reportan como exploratorias y no se incorporan a esa familia de
+pruebas. Cada resultado se interpreta junto con su tamaño del efecto: V
+de Cramér para las tablas de independencia y $w$ de Cohen para la
+bondad de ajuste de H1. Se usan como referencias los umbrales 0,1
+(pequeño), 0,3 (mediano) y 0,5 (grande); estos umbrales se interpretan
+con cautela y de acuerdo con el contexto del análisis.
 
 \hypertarget{poblaciuxf3n-y-muestra}{%
 \subsection{Población y muestra}\label{poblaciuxf3n-y-muestra}}
 
-Los datos provienen de la base de siniestros viales de Bogotá del SIMUR,
-construida a partir del IPAT. La unidad de análisis es el siniestro
-vial, es decir, cada registro de esa base; para H3 se consideran
-también los actores viales asociados a cada siniestro.
+\textbf{Unidad de análisis.} Cada registro corresponde a un siniestro
+vial reportado en la base del Anuario de Siniestralidad 2024 del Sistema
+Integrado de Información sobre Movilidad Urbana Regional (SIMUR),
+construida a partir del Informe Policial de Accidente de Tránsito
+(IPAT). Para H3 se utiliza el indicador de participación de motocicleta
+registrado para cada siniestro.
 
-La población objetivo son los siniestros viales ocurridos en los
-corredores principales de Bogotá, y la población accesible, los
-siniestros de 2024 registrados en la base del SIMUR en los diez
-corredores con mayor número de registros ese año. Se incluyen los
-registros con fecha y hora válidas, corredor identificable, coordenadas
-dentro de Bogotá y gravedad registrada; se excluyen los duplicados y los
-que tengan fechas, horas o coordenadas inválidas.
+\textbf{Población.} La población objetivo está formada por los
+siniestros ocurridos en 2024 en los principales corredores viales de
+Bogotá. Para seleccionar los corredores se parte de todos los registros
+de 2024 incluidos en la base pública del SIMUR que satisfacen los
+criterios de calidad y georreferenciación. La población accesible para
+el análisis corresponde a los registros elegibles que, una vez
+seleccionados los diez corredores con mayor conteo, quedan asignados a
+uno de ellos.
 
-La selección se hace en dos etapas. En la primera, los corredores se
-eligen mediante un muestreo no probabilístico por criterio: se toman los
-diez con mayor número de siniestros en 2024, porque son los de mayor
-interés para la prevención. En la segunda, dentro de esos corredores se
-trabaja con un censo, es decir, con todos los siniestros que cumplen los
-criterios de inclusión. La base completa está disponible sin costo, así
-que tomar todos los datos posibles aprovecha toda la información y evita
-el error de muestreo. El tamaño final ($N$) se reportará después de la
-depuración.
+\textbf{Marco muestral.} Se utilizó el conjunto de datos \emph{Base
+Anuario de Siniestralidad 2024}, publicado en Datos Abiertos Bogotá por
+la Secretaría Distrital de Movilidad, en particular la hoja de
+siniestros del archivo fuente \texttt{base-anuario-de-siniestralidad-2024.xlsx}
+\citep{sdm2024}. El marco comprende los registros disponibles en esa
+fuente al momento de descargarla; por tanto, no incluye siniestros no
+reportados o ausentes de la base.
+
+\textbf{Criterios de inclusión y exclusión.} Se conservaron registros
+con fecha válida de 2024, hora válida, coordenadas dentro de la ventana
+geográfica definida para Bogotá, gravedad identificable y al menos una
+vía reconocible en la dirección. Se eliminaron duplicados y registros
+que incumplían cualquiera de esos criterios. La asignación a corredor
+se hizo a partir de la vía principal y, cuando correspondía, de la vía
+que cruza; si ambas eran corredores seleccionados, el siniestro se
+asignó solo a la vía principal para evitar contarlo dos veces.
+
+\textbf{Muestra y método de selección.} La selección tuvo dos etapas.
+Primero se aplicó un muestreo no probabilístico por criterio para elegir
+los diez corredores con más registros de siniestros en 2024. Después se
+incluyeron todos los siniestros elegibles asignados a esos corredores;
+esta segunda etapa es censal, no probabilística. En consecuencia, la
+muestra analítica representa el total de registros elegibles de los
+diez corredores seleccionados, no una muestra aleatoria de todos los
+corredores o de todos los siniestros de Bogotá.
+
+\textbf{Tamaño de la muestra.} Tras depurar la base y aplicar los
+criterios de selección, se analizaron $n=3.624$ siniestros. Como se
+incluyeron todos los registros elegibles del marco analítico, $n=N$ para
+esa población accesible. No se calculó un tamaño muestral mediante una
+fórmula de muestreo probabilístico, porque no se extrajo una fracción de
+la población.
+
+\textbf{Error de muestreo y alcance.} Al realizar un censo de los
+registros elegibles de la población accesible, el error de muestreo por
+selección dentro de ese marco es cero; no corresponde reportar un margen
+de error muestral ni aplicar corrección por población finita. Esto no
+significa que los datos estén libres de error: pueden existir
+subregistro, errores de clasificación o georreferenciación y cambios en
+la calidad del IPAT/SIMUR. Además, seleccionar los diez corredores por
+su conteo observado en el mismo año analizado condiciona los resultados
+a esa selección. Por ello, los contrastes se interpretan como evidencia
+exploratoria para los registros y corredores incluidos, no como
+estimaciones generalizables automáticamente a toda Bogotá ni como
+pruebas de causalidad. Los p-valores se entienden bajo los modelos
+estadísticos especificados y no como una medida del error de muestreo
+del censo.
 
 \hypertarget{variables}{%
 \subsection{Variables}\label{variables}}
 
-La selección final de variables dependerá de la estructura y
-completitud de la base. Las previstas, y su papel en las hipótesis, son:
+Las variables analizadas se definieron de acuerdo con su disponibilidad
+y completitud en la base depurada. Sus dimensiones y papel en las
+hipótesis se resumen a continuación:
 
 \begingroup
 \begin{longtable}{@{}L{0.18}L{0.38}L{0.19}L{0.25}@{}}
@@ -612,8 +675,8 @@ Evento & Clase de siniestro & Nominal & Descriptiva \\
 El análisis se realizará en Python: pandas para la depuración, SciPy y
 statsmodels para las pruebas de hipótesis, scikit-learn para K-means,
 DBSCAN y el coeficiente de silueta, mlxtend para Apriori y FP-Growth,
-geopandas y folium para el análisis espacial y los mapas, y Plotly o
-Streamlit para el tablero.
+matplotlib y folium con un fondo de OpenStreetMap para los mapas, y
+Streamlit y Plotly para el tablero.
 
 \hypertarget{consideraciones-y-limitaciones}{%
 \subsection{Consideraciones y
@@ -632,10 +695,8 @@ validación institucional y no como soluciones comprobadas.
 Este capítulo se organiza según las seis fases de la metodología:
 preparación de datos, análisis descriptivo, contraste de hipótesis,
 clustering, reglas de asociación y visualización e interpretación.
-Se presentan los procedimientos y resultados de las cinco primeras
-fases. En la sexta se recoge la interpretación disponible y se distingue
-la integración en tablero y las propuestas preventivas, pendientes de
-una entrega posterior.
+Para cada fase se presentan el procedimiento, los resultados y el
+entregable con el que se cumple el objetivo específico correspondiente.
 
 \hypertarget{plan-de-trabajo}{%
 \subsection*{Plan de trabajo}\label{plan-de-trabajo}}
@@ -663,7 +724,7 @@ del proyecto sobre la misma base de 3.624 eventos.
 3 & Contraste de hipótesis & 3 & Estadísticos, valores p, efectos y decisiones\\
 4 & Clustering & 4 & Siete perfiles y 62 zonas densas\\
 5 & Reglas de asociación & 5 & Diez reglas interpretadas y análisis por perfil\\
-6 & Visualización e interpretación & 6 & Síntesis disponible; tablero integrado y propuestas pendientes\\
+6 & Visualización e interpretación & 6 & Tablero analítico con cinco vistas y cuatro propuestas preventivas\\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -673,7 +734,7 @@ del proyecto sobre la misma base de 3.624 eventos.
 \subsubsection{Revisión de la base y diccionario de variables}\label{etapa-1-adquisiciuxf3n-y-diccionario-de-variables}}
 
 Se utilizó el archivo \texttt{datos.zip}, suministrado al equipo como
-exportación en CSV de la base del SIMUR. Contiene los archivos de
+exportación en CSV de la base del SIMUR \citep{sdm2024}. Contiene los archivos de
 siniestros, vehículos, actores y diccionario. La unidad de análisis se
 mantuvo en el siniestro: las caracterizaciones de los dos primeros
 objetivos se calcularon sobre la tabla de siniestros, sin unir las tablas
@@ -749,6 +810,19 @@ transformados debe interpretarse junto con esa decisión de codificación.
 Para la gravedad se utilizó el indicador tradicional, sin mezclarlo con
 el indicador de seguimiento a 30 días.
 
+La base presenta un cambio de registro que afecta a esta variable. Entre
+2015 y 2022 se registraban cada año entre 12.557 y 24.256 siniestros con
+solo daños; en 2023 fueron 1.115 y en 2024 apenas 1.037, frente a 12.343
+con heridos y 569 con muertos. Una caída tan abrupta no se explica por
+una reducción real de esos eventos y sugiere un cambio en la forma de
+registrar los choques sin víctimas. En consecuencia, la categoría de solo daños está
+subregistrada en el año de estudio: en los diez corredores representa
+el 7,70\,\% de los eventos. El equipo decidió conservar las tres
+categorías de gravedad para H2 y H3, porque las de heridos y muertos no
+se ven afectadas por ese cambio, pero los porcentajes de eventos con
+víctimas deben leerse como proporciones dentro de los siniestros
+registrados, no dentro de todos los ocurridos.
+
 \hypertarget{etapa-2-definiciuxf3n-de-corredores-y-periodo}{%
 \subsubsection{Selección de corredores}\label{etapa-2-definiciuxf3n-de-corredores-y-periodo}}
 
@@ -777,16 +851,16 @@ apariciones, sin realizar una selección aleatoria.
 \textbf{Orden} & \textbf{Corredor} & \textbf{Apariciones} & \textbf{Longitud}\newline\textbf{(km)}\\
 \midrule
 \endhead
-1 & Avenida Boyacá & 637 & 52,1\\
-2 & Avenida Caracas & 525 & 25,0\\
-3 & Avenida Ciudad de Cali & 470 & 23,6\\
-4 & Avenida NQS (Carrera 30) & 467 & 17,5\\
-5 & Carrera Séptima & 316 & 24,7\\
-6 & Avenida Carrera 10 & 297 & 7,6\\
-7 & Avenida El Dorado (Calle 26) & 288 & 22,6\\
-8 & Avenida Calle 6 & 274 & 8,9\\
-9 & Autopista Norte & 267 & 28,4\\
-10 & Avenida Centenario (Calle 13) & 259 & 16,2\\
+1 & Avenida Boyacá & 637 & 29,5\\
+2 & Avenida Caracas & 525 & 26,4\\
+3 & Avenida Ciudad de Cali & 470 & 22,2\\
+4 & Avenida NQS (Carrera 30) & 467 & 15,5\\
+5 & Carrera Séptima & 316 & 29,5\\
+6 & Avenida Carrera 10 & 297 & 8,3\\
+7 & Avenida El Dorado (Calle 26) & 288 & 11,9\\
+8 & Avenida Calle 6 & 274 & 11,3\\
+9 & Autopista Norte & 267 & 18,2\\
+10 & Avenida Centenario (Calle 13) & 259 & 16,3\\
 \bottomrule
 \end{longtable}
 \endgroup
@@ -801,12 +875,31 @@ de la tabla \ref{tab:seleccion-corredores} no deben sumarse como eventos
 únicos ni confundirse con las frecuencias de la tabla
 \ref{tab:distribucion-corredores}.
 
-Las longitudes se incorporaron del archivo de insumos externos del
-proyecto. Este registra OpenStreetMap como fuente para nueve corredores
-y Wikipedia para la Avenida Caracas, e incluye notas sobre los tramos
-considerados en Boyacá, Ciudad de Cali y Centenario. Se emplearon como
-longitudes de referencia: no se realizó una nueva medición cartográfica
-ni una homologación de sus límites en esta etapa. Las tasas por kilómetro
+Las longitudes se midieron sobre la Malla Vial Integral de Bogotá
+\citep{ideca}, la capa oficial de la red vial de la ciudad, que trae cada
+tramo con su nombre y geometría. Para cada corredor se incluyeron
+todos los tramos con el nombre oficial de la avenida, aunque cambie su
+nomenclatura (por ejemplo, la Autopista Norte aparece como AK 45, AK 20
+y KR 23), y los tramos sin nombre que la continúan con el mismo número.
+Se midió el recorrido más largo a lo largo del eje, contando una sola
+vez las vías de doble calzada, sumando los trozos separados y omitiendo
+los de menos de 0,3 km. El procedimiento es reproducible con el módulo
+\texttt{siniestralidad.longitudes} del repositorio. Estas longitudes
+reemplazaron las de OpenStreetMap de una primera versión del proyecto,
+que en algunos corredores eran mucho mayores: El Dorado pasó de 22,6 a
+11,9 km y Autopista Norte de 28,4 a 18,2 km. Como control, se verificó
+qué parte de los siniestros asignados a cada corredor cae a menos de
+150 m del eje medido: entre el 85,2\,\% (Calle 6) y el 97,1\,\%
+(Caracas).
+
+La asignación de siniestros y la medición de longitudes no siguen
+exactamente la misma regla: la longitud incluye los tramos con otra
+nomenclatura, pero el siniestro se asigna por el número o el nombre que
+aparece en su dirección. Por ello, algunos eventos ocurridos sobre esos
+tramos quedaron fuera de los corredores; una cota aproximada, que
+incluye cruces y puede repetir eventos entre corredores, va de 6 en la
+Carrera 10 a 114 en Centenario. Se decidió conservar la asignación por
+dirección y reportar esta diferencia como limitación. Las tasas por kilómetro
 son sensibles a esa delimitación y no sustituyen una medida de exposición
 basada en flujos de tránsito.
 
@@ -909,16 +1002,16 @@ asociaciones estadísticas ni relaciones causales.
 \textbf{Corredor} & \textbf{Eventos} & \textbf{\%} & \textbf{km} & \textbf{Por km}\\
 \midrule
 \endhead
-Avenida Boyacá & 619 & 17,08 & 52,1 & 11,88\\
-Avenida Caracas & 513 & 14,16 & 25,0 & 20,52\\
-Avenida NQS (Carrera 30) & 458 & 12,64 & 17,5 & 26,17\\
-Avenida Ciudad de Cali & 455 & 12,56 & 23,6 & 19,28\\
-Carrera Séptima & 313 & 8,64 & 24,7 & 12,67\\
-Avenida Carrera 10 & 285 & 7,86 & 7,6 & 37,50\\
-Autopista Norte & 266 & 7,34 & 28,4 & 9,37\\
-Avenida El Dorado (Calle 26) & 246 & 6,79 & 22,6 & 10,88\\
-Avenida Centenario (Calle 13) & 239 & 6,59 & 16,2 & 14,75\\
-Avenida Calle 6 & 230 & 6,35 & 8,9 & 25,84\\
+Avenida Boyacá & 619 & 17,08 & 29,5 & 20,98\\
+Avenida Caracas & 513 & 14,16 & 26,4 & 19,43\\
+Avenida NQS (Carrera 30) & 458 & 12,64 & 15,5 & 29,55\\
+Avenida Ciudad de Cali & 455 & 12,56 & 22,2 & 20,50\\
+Carrera Séptima & 313 & 8,64 & 29,5 & 10,61\\
+Avenida Carrera 10 & 285 & 7,86 & 8,3 & 34,34\\
+Autopista Norte & 266 & 7,34 & 18,2 & 14,62\\
+Avenida El Dorado (Calle 26) & 246 & 6,79 & 11,9 & 20,67\\
+Avenida Centenario (Calle 13) & 239 & 6,59 & 16,3 & 14,66\\
+Avenida Calle 6 & 230 & 6,35 & 11,3 & 20,35\\
 \midrule
 Total & 3.624 & 100,00 & & \\
 \bottomrule
@@ -935,8 +1028,9 @@ de conteo.
 La tasa descriptiva se calculó como $T_c=n_c/L_c$, donde $n_c$ es el
 número anual de eventos asignados al corredor y $L_c$ su longitud de
 referencia en kilómetros. Al ajustar por longitud, los tres mayores
-valores correspondieron a Carrera 10 (37,50), NQS (26,17) y Calle 6
-(25,84), como muestra la figura \ref{fig:oe2-corredores}. Boyacá lideró
+valores correspondieron a Carrera 10 (34,34), NQS (29,55) y Boyacá
+(20,98), seguidos muy de cerca por El Dorado (20,67), Ciudad de Cali
+(20,50) y Calle 6 (20,35), como muestra la figura \ref{fig:oe2-corredores}. Boyacá lideró
 el volumen absoluto, pero su mayor longitud hizo que no liderara este
 indicador. Se trata de concentración de registros por unidad de longitud;
 sin aforos de vehículos o personas no puede interpretarse como
@@ -1150,7 +1244,7 @@ la asignación de intersecciones y la validación geográfica por ventana.
 El segundo objetivo produjo nueve tablas descriptivas, seis gráficos y
 los mapas de concentración general, de detalle e interactivo. Se identificaron
 Boyacá, Caracas y NQS como los tres corredores de mayor conteo, y
-Carrera 10, NQS y Calle 6 como los de mayor concentración por kilómetro.
+Carrera 10 y NQS como los de mayor concentración por kilómetro, por encima de un grupo de cuatro corredores con valores muy similares.
 Las franjas de mayor conteo fueron mediodía, tarde y mañana; al ajustar
 por duración, tarde y mañana ocuparon los primeros lugares. La alta
 participación registrada de motocicleta y la diferencia entre volumen
@@ -1184,7 +1278,7 @@ los eventos se repartieran en proporción a la longitud. En esta prueba
 de bondad de ajuste se reportó $w=\sqrt{\chi^2/N}$ como tamaño del
 efecto; la V de Cramér se reservó para las tablas de independencia.
 Esta distinción sigue la definición de efecto para bondad de ajuste de
-\citet{statsmodels}. En H3 se empleó una prueba z unilateral para
+\citet{cohen1988}, implementada en \citet{statsmodels}. En H3 se empleó una prueba z unilateral para
 comparar dos proporciones y una razón de momios con intervalo de
 confianza bilateral del 95\,\% \citep{statsmodels}.
 
@@ -1201,7 +1295,7 @@ confianza bilateral del 95\,\% \citep{statsmodels}.
 \textbf{Prueba} & \textbf{Estadístico} & \textbf{p ajustado} & \textbf{Efecto} & \textbf{Decisión}\\
 \midrule
 \endhead
-H1 & $\chi^2=623{,}664$ & $6{,}97\times10^{-128}$ & $w=0{,}415$ & Rechazar $H_0$\\
+H1 & $\chi^2=345{,}932$ & $1{,}82\times10^{-68}$ & $w=0{,}309$ & Rechazar $H_0$\\
 H2a & $\chi^2=77{,}228$ & $7{,}06\times10^{-13}$ & $V=0{,}103$ & Rechazar $H_0$\\
 H2b & $\chi^2=32{,}211$ & $4{,}05\times10^{-7}$ & $V=0{,}094$ & Rechazar $H_0$\\
 H3 & $z=11{,}624$ & $6{,}19\times10^{-31}$ & $OR=4{,}257$ & Rechazar $H_0$\\
@@ -1209,14 +1303,19 @@ H3 & $z=11{,}624$ & $6{,}19\times10^{-31}$ & $OR=4{,}257$ & Rechazar $H_0$\\
 \end{longtable}
 \endgroup
 
-En H1, $\chi^2(9)=623{,}664$ permitió rechazar la proporcionalidad
-por longitud. Carrera 10 registró 285 eventos frente a 121,5 esperados;
-NQS, 458 frente a 279,9; y Calle 6, 230 frente a 142,3.
+En H1, $\chi^2(9)=345{,}932$ permitió rechazar la proporcionalidad
+por longitud. Carrera 10 registró 285 eventos frente a 159,1 esperados
+y NQS, 458 frente a 297,0. Ambos excesos se mantienen si se cuentan
+solo los siniestros situados a menos de 150 m del eje (264 frente a
+149,1 y 428 frente a 278,5).
 Sus residuos positivos indican un exceso respecto de ese modelo,
 no respecto de la cantidad de usuarios que circulan por cada vía.
-Boyacá tuvo el mayor volumen absoluto, pero menos eventos de los
-esperados al repartirlos solo por longitud: 619 frente a 833,2.
-El efecto $w=0{,}415$ describe la desviación global, sin equipararlo
+Boyacá tuvo el mayor volumen absoluto y un exceso moderado (619 frente
+a 565,4). Ciudad de Cali, El Dorado, Calle 6 y Caracas quedaron cerca de
+lo esperado. Los mayores déficits correspondieron a la Séptima (313
+frente a 565,4), Autopista Norte (266 frente a 348,8) y Centenario (239
+frente a 312,4). El efecto $w=0{,}309$, apenas por encima del umbral de
+0,3 y por tanto en el límite entre pequeño y mediano, describe la desviación global, sin equipararlo
 a una probabilidad de accidente ni compararlo directamente con V.
 
 \begin{figure}[H]
@@ -1230,9 +1329,15 @@ a una probabilidad de accidente ni compararlo directamente con V.
 
 En H2a, $\chi^2(8)=77{,}228$ indicó asociación entre franja y gravedad,
 con efecto pequeño ($V=0{,}103$). En H2b,
-$\chi^2(2)=32{,}211$ indicó asociación con el tipo de día, aunque el
-efecto fue reducido ($V=0{,}094$). Estas pruebas no identifican por sí
-solas una interacción específica entre noche y fin de semana.
+$\chi^2(2)=32{,}211$ indicó asociación con el tipo de día, con un
+efecto despreciable según los umbrales adoptados ($V=0{,}094$). Ambas
+asociaciones provienen sobre todo de la categoría de solo daños, que
+aporta la mayor parte del estadístico. Si se compara únicamente la
+proporción de eventos con muertos frente al resto, la diferencia entre
+franjas da $p=0{,}048$, que no supera el umbral corregido de 0,0125, y
+la diferencia entre tipos de día no es significativa ($p=0{,}51$).
+Estas pruebas tampoco identifican por sí solas una interacción
+específica entre noche y fin de semana.
 
 En H3, 2.240 de los 2.330 siniestros con motocicleta presentaron víctimas
 (96,14\,\%), frente a 1.105 de 1.294 sin motocicleta (85,39\,\%).
@@ -1251,10 +1356,34 @@ $p=0{,}0337$, pero el intervalo bilateral de la razón de momios
 este resultado se interpreta como exploratorio. No constituye una
 confirmación adicional de H2 con el mismo nivel de control de error.
 
+La misma comparación con eventos con víctimas mostró el patrón
+contrario: el 84,73\,\% de los eventos de noche o madrugada de fin de
+semana tuvo heridos o muertos, frente al 93,22\,\% en el resto, porque
+en esos momentos se registran más eventos con solo daños (15,27\,\%
+frente a 6,78\,\%). Por tanto, la parte direccional de H2, según la
+cual las noches de fin de semana son más graves, solo encuentra apoyo
+exploratorio en la proporción de eventos con muertos y no en la de
+eventos con víctimas.
+
 Tampoco se encontró evidencia suficiente en el contraste complementario
 unilateral de eventos con muertos con y sin motocicleta ($p=0{,}0630$).
 Esto es compatible con el resultado principal: H3 estudia presencia de
 heridos o muertos en conjunto, no exclusivamente mortalidad.
+
+El subregistro de solo daños descrito en la preparación de datos afecta
+a H3: si los choques sin víctimas de motocicleta se reportaran en una
+proporción distinta que los demás, la diferencia observada podría
+ampliarse o reducirse. El resultado se interpreta, por tanto, dentro de
+los siniestros registrados en 2024.
+
+La metodología previó un clasificador complementario de la gravedad
+(árbol de decisión o Random Forest) solo si esta variable resultaba
+completa y confiable. Esa condición no se cumplió: la categoría de solo
+daños está subregistrada y los eventos con muertos son el 5,41\,\% de la
+base, por lo que un clasificador aprendería sobre todo el patrón de
+registro. Por esta razón no se aplicó y la gravedad se analizó con las
+pruebas descritas y, en las fases siguientes, como variable descriptiva
+de perfiles y reglas.
 
 Los valores p deben leerse bajo los supuestos del modelo. La selección
 de los corredores se hizo con los mismos conteos, las longitudes son
@@ -1578,49 +1707,424 @@ preguntas posteriores, no recomendaciones preventivas ya comprobadas.
 
 \subsection{Visualización e interpretación}
 
-\subsubsection{Síntesis de los resultados disponibles}
+\subsubsection{Tablero analítico}
 
-El trabajo avanzó desde una base multianual de 278.614 registros hasta
-3.624 siniestros únicos de 2024 en diez corredores. Sobre esa base se
-produjeron descripciones espaciales y temporales, cuatro contrastes
-principales, siete perfiles y 62 zonas densas, y diez reglas globales
-interpretadas entre 217 candidatas que superaron los filtros.
+El sexto objetivo se cumplió con un tablero analítico desarrollado en
+Streamlit y Plotly, que reúne en una sola aplicación los resultados de
+las cinco fases anteriores. El tablero se ejecuta desde la raíz del
+repositorio con \texttt{streamlit run src/siniestralidad/app.py} y lee
+la base depurada y las tablas que generan los módulos de análisis, de
+modo que muestra las mismas cifras que este documento siempre que
+esas tablas se hayan generado con la misma base.
 
-Las referencias sustentan las técnicas y la forma de analizar el problema;
-los conteos, modelos ajustados e interpretaciones de Bogotá son resultados
-del equipo. Las decisiones dependen de las longitudes de referencia,
-la calidad de las direcciones, la codificación de indicadores, la
-selección de corredores y los parámetros explorados. Los resultados
-identifican concentraciones y asociaciones; no establecen causas ni
-sustituyen una evaluación de exposición o de intervenciones.
-\subsubsection{Integración pendiente}
+En la parte superior, cuatro filtros permiten seleccionar corredor,
+franja horaria, tipo de día y gravedad. Debajo, cuatro indicadores
+resumen la selección: número de siniestros, porcentaje con víctimas,
+siniestros con muertos y porcentaje con motocicleta. Para toda la base,
+estos valores son 3.624 siniestros, 92,3\,\% con víctimas, 196 con
+muertos y 64,3\,\% con motocicleta. El contenido se organiza en cinco
+vistas, una más de las cuatro que exigía el objetivo:
 
-Esta fase cuenta por ahora con las figuras, los mapas y la interpretación
-incluidos en el documento. La integración completa en un tablero y la
-formulación de propuestas preventivas se desarrollarán en una entrega
-posterior; no se presentan aquí como productos terminados.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Mapa:} mapa de densidad o de siniestros coloreados por
+gravedad sobre el plano de Bogotá, siniestros por kilómetro de cada
+corredor y la tabla de zonas densas de DBSCAN.
+\item \textbf{Comportamiento temporal:} matriz de siniestros por día y
+hora, distribución por franja y evolución mensual.
+\item \textbf{Hipótesis:} estadístico, valor p con corrección de
+Bonferroni, tamaño del efecto y decisión de H1 a H3, junto con los
+siniestros observados frente a los esperados por longitud.
+\item \textbf{Perfiles:} ficha de los siete perfiles de K-means con sus
+rasgos dominantes, el corredor sobrerrepresentado y la gravedad dentro
+de cada perfil.
+\item \textbf{Reglas:} las diez reglas interpretadas en palabras y una
+tabla para explorar todas las reglas por soporte, confianza y
+\emph{lift}.
+\end{enumerate}
+
+Los filtros cambian el mapa, la vista temporal y la gravedad por perfil.
+Las hipótesis, las zonas densas y las reglas se muestran siempre sobre
+toda la base, porque fueron calculadas con ella y recalcularlas sobre un
+subconjunto cambiaría su interpretación. Las figuras
+\ref{fig:oe6-mapa} y \ref{fig:oe6-perfiles} muestran dos de las vistas.
+
+\begin{figure}[H]
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.42\textheight,keepaspectratio]{figuras/oe6_tablero_mapa.png}
+\caption{Vista de mapa del tablero analítico, con los filtros, los indicadores y los siniestros por kilómetro. Fuente: elaboración propia con datos del SIMUR y fondo de \citet{osm}.}
+\label{fig:oe6-mapa}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=.42\textheight,keepaspectratio]{figuras/oe6_tablero_perfiles.png}
+\caption{Vista de perfiles del tablero analítico, con la ficha de cada perfil y su gravedad. Fuente: elaboración propia.}
+\label{fig:oe6-perfiles}
+\end{minipage}
+\end{figure}
+
+\subsubsection{Propuestas preventivas}
+
+A partir de los resultados se formularon cuatro propuestas preventivas,
+una más de las tres que exigía el objetivo. Cada una combina al menos
+dos fuentes de evidencia del estudio: el análisis descriptivo, la
+concentración por kilómetro (H1), los perfiles y las zonas densas (OE4)
+o las reglas de asociación (OE5). Se
+priorizaron los patrones con mayor proporción de siniestros con muertos;
+en los diez corredores, 196 de los 3.624 siniestros (5,4\,\%) tuvieron
+muertos. La tabla \ref{tab:oe6-propuestas} las resume.
+
+\begingroup
+\begin{longtable}{@{}L{0.26}L{0.48}L{0.26}@{}}
+\caption{Propuestas preventivas y hallazgos que las sustentan.}\label{tab:oe6-propuestas}\\
+\toprule
+\textbf{Propuesta} & \textbf{Hallazgo que la sustenta} & \textbf{Corredores}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Propuesta} & \textbf{Hallazgo que la sustenta} & \textbf{Corredores}\\
+\midrule
+\endhead
+1. Intervención en los cruces densos de la Carrera 10 y la NQS & Más siniestros de los esperados por su longitud (H1) y zonas densas como Carrera 10 con Calle 1 (11,0\,\% con muertos) y NQS con Calle 29 Sur (12,9\,\%) & Carrera 10 y NQS\\
+2. Protección de peatones y personas mayores & El perfil de atropellos tiene 11,5\,\% de eventos con muertos y está sobrerrepresentado en la Caracas & Caracas\\
+3. Control a vehículos de carga & El 16,7\,\% de los siniestros con carga tiene muertos, cerca de tres veces el promedio & Boyacá y Ciudad de Cali\\
+4. Control de velocidad y alcohol en la noche y la madrugada & La velocidad es la condición más asociada a siniestros con muertos (\emph{lift} de 8,3) y la embriaguez se concentra de noche & Todos, entre las 20:00 y las 6:00\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{1. Intervención en los cruces densos de la Carrera 10 y la NQS.}
+La Carrera 10 y la NQS son los únicos corredores con un exceso claro
+respecto de su longitud: 285 frente a 159,1 esperados en la Carrera 10
+y 458 frente a 297,0 en la NQS. El
+cruce de la Carrera 10 con Calle 1 es la zona más densa de la base, con
+73 siniestros, de los cuales el 11,0\,\% tuvo muertos. Se propone hacer
+auditorías de seguridad vial en las diez zonas densas que lista el
+tablero, empezando por ese cruce; revisar la semaforización, las fases
+peatonales y la demarcación de carriles para motocicletas; y medir el
+efecto comparando los siniestros del año siguiente en cada zona con los
+de 2024.
+
+\paragraph{2. Protección de peatones y personas mayores en la Caracas.}
+Los atropellos forman el perfil más grave: 650 siniestros con 11,5\,\%
+de eventos con muertos, el doble del promedio. En los atropellos en que
+participa una persona mayor, la proporción sube a 18,8\,\%. La regla «Avenida Caracas
+y franja tarde $\rightarrow$ atropello» tiene una confianza de 52\,\%,
+2,9 veces lo esperado. Se propone revisar los tiempos de cruce peatonal
+para que alcancen a una persona mayor, con prioridad entre las 16:00 y
+las 20:00; reforzar los cruces a nivel y los accesos a las estaciones
+de TransMilenio con más atropellos; y hacer campañas con los operadores
+del SITP sobre arranques y frenadas con personas mayores a bordo, ya que
+las caídas de ocupantes en transporte público se asocian con ellas
+(\emph{lift} de 9,0).
+
+\paragraph{3. Control a vehículos de carga en la Boyacá y la Ciudad de Cali.}
+Los vehículos de carga aparecen en el 8,4\,\% de los siniestros, pero el
+16,7\,\% de ellos tiene muertos, la proporción más alta entre los actores
+viales. La Boyacá suma 18 siniestros con muertos de 75 con carga, y la
+Ciudad de Cali, 10 de 49. Las reglas «carga y Avenida Boyacá
+$\rightarrow$ con muertos» y «carga y moto $\rightarrow$ con muertos»
+tienen \emph{lift} de 4,4 y 3,7. Se propone reforzar los controles de
+velocidad y del estado mecánico de los vehículos de carga en esos
+corredores, evaluar restricciones horarias o carriles definidos en los
+tramos con más siniestros y hacer campañas con transportadores sobre
+puntos ciegos y convivencia con motociclistas.
+
+\paragraph{4. Control de velocidad y alcohol en la noche y la madrugada.}
+Solo 29 siniestros registran exceso de velocidad, pero el 44,8\,\% de
+ellos tuvo muertos, y 23 de los 29 ocurrieron entre las 20:00 y las
+6:00. La embriaguez aparece en 153 siniestros, el 71\,\% de noche o de
+madrugada y el 58\,\% en fin de semana; aunque su proporción de
+eventos con muertos (6,5\,\%) no difiere de forma significativa de la
+del resto, su concentración en esas horas coincide con la de la
+velocidad. Se propone programar controles
+de alcohol y velocidad en los corredores entre las 20:00 y las 6:00, con
+prioridad de viernes a domingo, y revisar el registro de la velocidad en
+el IPAT, porque 29 casos en un año sugieren subregistro.
+
+\paragraph{Alcance de las propuestas.}
+Las propuestas salen de asociaciones en los registros de 2024 y no
+prueban causas. Se plantean como alternativas sujetas a validación
+institucional, por ejemplo con la Secretaría Distrital de Movilidad, y a
+contraste con aforos, información hospitalaria y datos de otros años.
+Los siniestros con solo daños están subregistrados desde 2023, lo que
+eleva los porcentajes con víctimas, y las cifras por kilómetro dependen
+de las longitudes medidas sobre la Malla Vial Integral. Con el tablero y estas
+propuestas se cumple el entregable del sexto objetivo.
+
+\clearpage
+
+\section{Análisis de resultados}\label{analisis-de-resultados}
+
+Este capítulo interpreta en conjunto los resultados del desarrollo.
+Primero resume qué ocurrió con cada hipótesis, luego integra la
+evidencia descriptiva, estadística y de minería de datos, la contrasta
+con el estado del arte, responde la pregunta de investigación y cierra
+con los límites de la interpretación.
+
+\subsection{Balance de las hipótesis}
+
+La tabla \ref{tab:oe3-resultados} presenta los estadísticos de cada
+contraste. La tabla \ref{tab:analisis-hipotesis} resume qué parte de
+cada hipótesis quedó sustentada por los datos y cuál no.
+
+\begingroup
+\begin{longtable}{@{}L{0.12}L{0.44}L{0.44}@{}}
+\caption{Balance de las hipótesis frente a los resultados.}\label{tab:analisis-hipotesis}\\
+\toprule
+\textbf{Hipótesis} & \textbf{Lo que se sostiene} & \textbf{Lo que no se sostiene o queda abierto}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Hipótesis} & \textbf{Lo que se sostiene} & \textbf{Lo que no se sostiene o queda abierto}\\
+\midrule
+\endhead
+H1 & Los siniestros no se reparten según la longitud ($w=0{,}309$). La Carrera 10 y la NQS tienen un exceso claro y estable con el control de 150 m. & La concentración por kilómetro no equivale a riesgo por persona, porque no hay aforos. El exceso de la Boyacá es moderado.\\
+H2 & La composición de la gravedad cambia según la franja ($V=0{,}103$) y el tipo de día ($V=0{,}094$). Las noches y madrugadas de fin de semana tienen más eventos con muertos (7,38\,\% frente a 5,17\,\%; $p=0{,}034$, sin corrección). & Los efectos son pequeños o despreciables y los explican sobre todo los eventos con solo daños. Esas noches tienen menos eventos con víctimas (84,7\,\% frente a 93,2\,\%), así que la afirmación de que son más graves solo tiene apoyo exploratorio.\\
+H3 & Con motocicleta, el 96,14\,\% de los eventos tiene víctimas, frente al 85,39\,\% sin ella (razón de momios 4,257; IC 95\,\%: 3,28 a 5,53). & La diferencia en eventos con muertos (5,84\,\% frente a 4,64\,\%) no es significativa ($p=0{,}063$).\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+En síntesis, H1 y H3 se sostienen con claridad, y H2 se sostiene solo
+en su parte no direccional: la gravedad depende del momento, pero no se
+puede afirmar que las noches de fin de semana sean en general más
+graves.
+
+\subsection{Análisis integrado}
+
+
+La integración reúne tres niveles de evidencia sobre los 3.624
+siniestros únicos de 2024 seleccionados en diez corredores. Primero, las
+estadísticas descriptivas identificaron dónde y cuándo se concentraron los
+registros. Segundo, las pruebas estadísticas contrastaron si las diferencias
+observadas eran compatibles con modelos de referencia. Finalmente, el
+agrupamiento y las reglas de asociación revelaron perfiles de
+características y combinaciones recurrentes sin establecer relaciones
+causales.
+
+En la dimensión espacial, Boyacá fue el corredor con mayor número absoluto
+de eventos (619), seguido por Caracas (513) y NQS (458). Sin embargo, el
+riesgo operacional no puede inferirse únicamente de estos totales. Al ajustar
+por longitud, Carrera 10 obtuvo la mayor concentración descriptiva (34,34
+eventos por kilómetro), seguida por NQS (29,55); los demás corredores se
+situaron por debajo de 21. La
+hipótesis H1 confirmó que la distribución observada no es proporcional a la
+longitud de los corredores: $\chi^2(9)=345{,}932$, $p=1{,}82\times10^{-68}$
+y $w=0{,}309$. Los excesos de Carrera 10 y NQS y los déficits de la
+Séptima, Autopista Norte y Centenario son consistentes con la concentración por kilómetro; no indican
+por sí solos mayor probabilidad de siniestro para una persona que transita,
+dado que no se contó con aforos ni exposición vehicular.
+
+En la dimensión temporal, mediodía concentró el mayor número de registros
+(914), mientras que tarde fue la franja con mayor tasa anual ajustada por
+hora (192,75 eventos por hora), seguida por mañana (188,50). Esta diferencia
+entre el volumen bruto y el ajuste por duración muestra la importancia de
+comparar unidades homogéneas. A nivel descriptivo, martes y sábado tuvieron
+los mayores totales semanales (571 y 570), pero su diferencia fue mínima y
+los valores no se ajustaron por exposición ni por el número de ocurrencias
+de cada día. El cruce día--hora destacó martes a las 07:00 y sábado a las
+20:00, lo que sugiere convenir una lectura por franja amplia y no convertir
+una celda puntual en una intervención general.
+
+El volumen también se separó de la gravedad. Las franjas de mayor cantidad
+de eventos no fueron las de mayor proporción de muertos: madrugada presentó
+7,47\,\% y noche 6,57\,\% frente a valores entre 4,24\,\% y 4,92\,\% en las
+restantes. H2a confirmó asociación entre franja y gravedad
+($V=0{,}103$, pequeña), y H2b entre tipo de día y gravedad ($V=0{,}094$,
+despreciable). Esas asociaciones se deben sobre todo a la distribución
+de los eventos con solo daños; la diferencia en la proporción de eventos
+con muertos entre franjas no superó el umbral corregido. Por tanto,
+existe evidencia de una composición desigual de la gravedad, pero esta
+explica solo una parte limitada de la variación observada y no permite
+identificar una única hora o día como causa del desenlace.
+
+La participación de actores añadió un hallazgo relacionado con la vulnerabilidad.
+La motocicleta estuvo registrada en 2.330 siniestros (64,29\,\%), mientras
+que peatones y transporte público aparecieron en 675 y 667 eventos,
+respectivamente. En H3, el 96,14\,\% de los eventos con motocicleta incluyó
+víctimas frente a 85,39\,\% de los eventos sin motocicleta. La diferencia de
+10,75 puntos porcentuales y la razón de momios de 4,257 fueron estadísticamente
+significativas, pero la asociación no demuestra que la motocicleta cause
+heridos o muertos ni excluye diferencias en notificación, exposición o
+condiciones del entorno.
+
+El clustering complementó estas evidencias al agrupar características antes
+de utilizar la gravedad. Los siete perfiles muestran diferentes prioridades
+operativas: los atropellos y peatones fueron el perfil con mayor mortalidad
+(11,5\,\% de eventos con muertos), seguido por choques de madrugada (6,8\,\%).
+Los choques de tarde, mañana y mediodía tuvieron menor proporción de eventos
+mortales (3,6\,\%--3,7\,\%), pese a representar casi la mitad de los registros.
+El perfil de caídas y transporte público no registró muertos en 234 eventos,
+pero este resultado no debe interpretarse como ausencia de riesgo y sí como
+una característica de la muestra observada. La silueta de 0,2809 confirma
+que los perfiles son útiles para sintetizar patrones, aunque no forman tipos
+naturales claramente separados.
+
+La detección con DBSCAN identificó 62 zonas densas que concentraron 1.331
+eventos (36,73\,\% de la base). La zona más grande fue la intersección de
+Carrera 10 con Calle 1 (73 eventos y 11,0\,\% con muertos), seguida por Caracas
+con Calle 19 y las Américas con Carrera 72. La asignación espacial es
+condicional al radio de 150 metros y al mínimo de quince observaciones; por
+ello las zonas sirven para priorizar exploraciones y auditorías, no para
+establecer puntos de riesgo significativos sin contraste espacial adicional.
+
+Las reglas de asociación permitieron verificar que las relaciones observadas
+varían según el nivel de análisis. R1 mostró la asociación más fuerte entre
+embriaguez y el consecuente fin de semana y solo daños (\emph{lift} de 11,64), pero
+su confianza fue 37,25\,\% y su soporte 1,57\,\%: describe una coocurrencia de
+bajo respaldo, no una propiedad de todos los eventos con embriaguez. R4 y R6
+señalan la combinación Caracas--tarde--atropello y la de atropellos al
+mediodía con personas mayores. R2 vincula caídas de ocupante, persona mayor
+y transporte público. En conjunto, estas reglas resaltan escenarios donde
+actores vulnerables, modalidad del evento y momento pueden coincidir, pero
+los denominadores pequeños y los umbrales definidos por el proyecto exigen
+validación en datos posteriores.
+
+\subsection{Contraste con el estado del arte}
+
+Los resultados coinciden con la idea central del estado del arte de que
+la siniestralidad urbana no es homogénea. \citet{klaylee2022} y
+\citet{zhang2023} localizan concentraciones de accidentes con análisis
+espacial y clustering de densidad. En este proyecto, H1 y DBSCAN
+muestran algo análogo en los corredores de Bogotá: unos pocos corredores
+y 62 zonas concentran una parte desproporcionada de los eventos. Zhang
+et al. señalan además que los patrones cambian con el momento, lo que
+concuerda con que la composición de la gravedad varíe por franja y tipo
+de día, aunque aquí el efecto resultó pequeño.
+
+\citet{ospina2022} documentan un conjunto de datos de accidentes de
+motociclistas en Bogotá. Los resultados son compatibles con la
+relevancia de este actor en volumen
+(64,29\,\% de los eventos) y en la presencia de víctimas (H3), pero no en
+la proporción de eventos con muertos, que no difiere de forma
+significativa. En cambio, los atropellos forman el perfil con mayor
+proporción de eventos con muertos, y la carga es el actor con mayor
+proporción, lo que es coherente con la advertencia del
+estado del arte de no limitar el análisis a un único actor.
+
+La combinación de K-means y reglas de asociación que proponen
+\citet{sathiyanathan2024} resultó útil aquí: los perfiles
+separaron escenarios distintos y las reglas por perfil añadieron
+combinaciones que no aparecían en las reglas globales. Como en
+\citet{davila2024}, que asocia la franja horaria con la hospitalización
+en Guatemala, aquí la franja aparece ligada a la gravedad, con un
+efecto pequeño. Finalmente, siguiendo a \citet{job2022}, las propuestas
+del capítulo anterior se plantean como alternativas que deben evaluarse,
+y el tablero responde a la necesidad de comunicar los hallazgos que
+señalan \citet{ordonez2025}.
+
+\subsection{Respuesta a la pregunta de investigación}
+
+La pregunta planteaba qué patrones presentan los siniestros de 2024 en
+los corredores principales, cuáles son significativos y cómo se
+identifican con minería de datos. Los resultados permiten responderla en
+tres partes:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Patrones espaciales, temporales y de actor vial.} Los
+siniestros se concentran en la Carrera 10 y la NQS por encima de lo que
+corresponde a su longitud y en zonas como la Carrera 10 con Calle 1. El
+mediodía y la tarde reúnen más eventos, mientras que la noche y la
+madrugada tienen mayor proporción de eventos con muertos. La motocicleta
+participa en casi dos de cada tres eventos, y los atropellos forman el
+perfil con mayor proporción de eventos con muertos.
+\item \textbf{Patrones estadísticamente significativos.} Son
+significativos la concentración por corredor (H1), la asociación entre
+el momento y la composición de la gravedad (H2, con efecto pequeño) y la
+mayor presencia de víctimas con motocicleta (H3). No lo son la mayor
+proporción de muertos con motocicleta ni la mayor gravedad general de
+las noches de fin de semana.
+\item \textbf{Aporte de la minería de datos.} K-means identificó siete
+perfiles, entre ellos el de atropellos como el más grave; DBSCAN
+localizó 62 zonas densas; y FP-Growth encontró combinaciones asociadas
+a muertes, como el exceso de velocidad (\emph{lift} de 8,3) y la carga
+en la Avenida Boyacá (\emph{lift} de 4,4). Estos patrones son
+exploratorios y sirvieron para orientar las propuestas preventivas.
+\end{enumerate}
+
+\subsection{Límites de la interpretación}
+
+Los resultados describen una subpoblación delimitada: diez corredores
+en un solo año, que corresponden a cerca del 26\,\% de los siniestros
+de 2024. Las bases no tienen aforos, velocidades continuas ni medidas
+de exposición, y las causas no se registran de forma homogénea. Los
+eventos con solo daños están subregistrados desde 2023, lo que eleva los
+porcentajes con víctimas y pesa en H2. Los siniestros se asignan a cada
+corredor por la dirección del registro y las longitudes se midieron
+sobre la Malla Vial Integral, por lo que las tasas por kilómetro
+dependen de ambas decisiones. Por todo esto, las concentraciones, las
+diferencias estadísticas y los patrones exploratorios son evidencias
+complementarias, no intercambiables, y no permiten atribuir causalidad.
+
+\clearpage
+
+\section{Conclusiones}
+
+\begin{enumerate}[leftmargin=*,itemsep=6pt]
+\item Después del proceso de preparación y depuración, se obtuvieron 3.624 siniestros únicos registrados durante 2024 en diez corredores viales. Aunque se logró organizar y validar la información, es importante aclarar que estos datos no representan la totalidad de los siniestros en Bogotá, ya que el estudio se concentra únicamente en los corredores seleccionados.
+
+\item Las avenidas Boyacá, Caracas y NQS registraron la mayor cantidad de siniestros y concentraron en conjunto el 43,87\,\% de los casos. Sin embargo, al dividir por la longitud, la Carrera 10 presentó la mayor concentración (34,34 siniestros por kilómetro). Esto muestra que el total de siniestros de un corredor no basta para compararlo con otros: también debe considerarse su longitud.
+
+\item Los resultados muestran que el mediodía presentó la mayor cantidad de siniestros, seguido de la tarde. Esto indica que durante estos periodos se registra una actividad importante de siniestros viales. Sin embargo, para determinar si existe una mayor probabilidad de ocurrencia en estas horas, sería necesario contar con información adicional sobre el flujo vehicular.
+
+\item La gravedad de los siniestros presentó diferencias según el momento del día. La madrugada y la noche registraron mayores proporciones de eventos con personas fallecidas en comparación con la mañana, el mediodía y la tarde. Las pruebas H2a y H2b confirmaron que la composición de la gravedad cambia según la franja y el tipo de día, aunque con efectos pequeños o despreciables y debidos sobre todo a los eventos con solo daños; la diferencia en la proporción de eventos con muertos no superó el umbral corregido. La idea de que las noches de fin de semana son más graves solo tuvo apoyo exploratorio: presentaron más eventos con muertos (7,38\,\% frente a 5,17\,\%), pero también más eventos con solo daños. Por lo tanto, el horario está relacionado con la gravedad de los eventos, pero no es el único factor que influye en ella.
+
+\item Las hipótesis H1 y H3 permitieron identificar dos aspectos importantes. Por un lado, la distribución de los siniestros no es proporcional a la longitud de los corredores. Por otro, se encontraron diferencias significativas entre los eventos con y sin participación de motocicletas en cuanto a la presencia de víctimas. Estos resultados ayudan a identificar aspectos que merecen mayor atención, aunque no permiten establecer relaciones de causalidad ni determinar el riesgo individual de los involucrados.
+
+\item La construcción de siete perfiles permitió identificar diferentes características y situaciones asociadas a los siniestros viales. El perfil de atropellos y peatones presentó la mayor proporción de eventos con personas fallecidas, seguido por el perfil de choques ocurridos durante la madrugada. Sin embargo, el valor de silueta de 0,2809 refleja una separación parcial entre los grupos. Por esta razón, los perfiles deben entenderse como una herramienta para explorar y resumir los datos, y no como categorías completamente definidas.
+
+\item Mediante el algoritmo DBSCAN se identificaron 62 zonas de concentración que agrupan el 36,73\,\% de los siniestros analizados. Entre las ubicaciones destacadas se encuentran Carrera 10 con Calle 1, Caracas con Calle 19 y Las Américas con Carrera 72. Estas zonas permiten reconocer puntos que podrían requerir una revisión de sus condiciones viales, aunque es necesario validar los resultados con diferentes parámetros y datos adicionales sobre el tránsito.
+
+\item Las diez reglas de asociación identificadas permitieron encontrar relaciones interesantes entre las características de los siniestros. Entre ellas se destacan la presencia de embriaguez durante los fines de semana en eventos de solo daños, las caídas de ocupantes relacionadas con personas mayores y el transporte público, y los atropellos registrados en la Avenida Caracas durante la tarde. Estas relaciones son de carácter exploratorio y no deben interpretarse como causas o predicciones, debido a las limitaciones de los datos y a la falta de validación con otros periodos.
+
+\item El proyecto cumplió los seis objetivos específicos: preparó y documentó la base, describió los patrones espaciales y temporales, contrastó las hipótesis, construyó perfiles y zonas densas, extrajo reglas de asociación e integró los resultados en un tablero analítico con cinco vistas y cuatro propuestas preventivas. Las propuestas se apoyan en al menos dos análisis cada una, pero deben validarse con la Secretaría Distrital de Movilidad y con información adicional antes de aplicarse.
+
+\item En general, este estudio proporciona una visión organizada de los siniestros viales registrados en los diez corredores seleccionados durante 2024. Los resultados permiten identificar patrones y zonas que merecen mayor atención, además de servir como punto de partida para futuros análisis. Sin embargo, para tomar decisiones más precisas es necesario complementar esta información con datos de flujo vehicular, exposición al tránsito, calidad de los registros y otros periodos de tiempo, evitando basar las decisiones únicamente en cantidades de siniestros o relaciones estadísticas.
+
+\end{enumerate}
 
 \clearpage
 \begin{thebibliography}{99}
+\bibitem[Bejar Gladkowski(2023)]{bejar2023}
+Bejar Gladkowski, A. A. (2023). Análisis predictivo de accidentes de
+  tráfico en la ciudad de Madrid {[}Trabajo de fin de grado, Universitat
+  Oberta de Catalunya{]}.
+  \url{https://openaccess.uoc.edu/handle/10609/147306}
+
 \bibitem[Chand et al.(2021)]{chand2021}
 Chand, A., Jayesh, S., \& Bhasi, A. B. (2021). Road traffic accidents:
   An overview of data sources, analysis techniques and contributing
   factors. Materials Today: Proceedings, 47, 5135--5141.
   \url{https://doi.org/10.1016/j.matpr.2021.05.415}
 
-\bibitem[Sathiyanathan y Warnajith(2024)]{sathiyanathan2024}
-Sathiyanathan, R., \& Warnajith, N. (2024). Integration of k-means
-  clustering and association rule mining for road safety analysis. In
-  2024 International Conference on Smart Computing and Systems
-  Engineering (SCSE) (pp.~1--7). IEEE.
-  \url{https://doi.org/10.1109/SCSE61872.2024.10550547}
+\bibitem[Cohen(1988)]{cohen1988}
+Cohen, J. (1988). \emph{Statistical power analysis for the behavioral sciences}
+(2.ª ed.). Lawrence Erlbaum Associates.
 
-\bibitem[Shahin et al.(2021)]{shahin2021}
-Shahin, M., et al.~(2021). Cluster-based association rule mining for
-  an intersection accident dataset. In 2021 International Conference on
-  Computing, Electronic and Electrical Engineering (ICE Cube)
-  (pp.~1--6). IEEE.
-  \url{https://doi.org/10.1109/ICECube53880.2021.9628206}
+\bibitem[Dávila Hernández(2024)]{davila2024}
+Dávila Hernández, E. E. (2024). Analysis of traffic accident data in Guatemala for the year 2022:
+Identification of patterns and event prediction [Artículo]. Universidad de San Carlos de Guatemala.
+\url{https://www.researchgate.net/publication/380073005}
+
+\bibitem[Ester et al.(1996)]{ester1996}
+Ester, M., Kriegel, H.-P., Sander, J., \& Xu, X. (1996).
+A density-based algorithm for discovering clusters in large spatial databases with noise.
+Proceedings of KDD-96 (pp.~226--231). AAAI Press.
+\url{https://cdn.aaai.org/KDD/1996/KDD96-037.pdf}
+
+\bibitem[Han et al.(2000)]{han2000}
+Han, J., Pei, J., \& Yin, Y. (2000). Mining frequent patterns without candidate generation.
+Proceedings of ACM SIGMOD (pp.~1--12).
+\url{https://doi.org/10.1145/342009.335372}
+
+\bibitem[IDECA(s.f.)]{ideca}
+Infraestructura de Datos Espaciales de Bogotá (IDECA), Unidad Administrativa Especial de Catastro Distrital. (s.f.).
+\emph{Malla Vial Integral de Bogotá D.C.} [Capa geográfica]. Consultada el 25 de noviembre de 2026.
+\url{https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/Mapa_Referencia/Mapa_Referencia/MapServer/13}
 
 \bibitem[Job(2022)]{job2022}
 Job, R. F. S. (2022). Evaluations of speed camera interventions can
@@ -1635,30 +2139,10 @@ Klaylee, J., Iamtrakul, P., \& Sornlertlamvanich, V. (2022).
   Traffic and Logistic Engineering (ICTLE) (pp.~35--40). IEEE.
   \url{https://doi.org/10.1109/ICTLE55577.2022.9902103}
 
-\bibitem[Ospina-Mateus et al.(2022)]{ospina2022}
-Ospina-Mateus, H., Berrio García, S., Quintana Jiménez, L., \&
-  Salas-Navarro, K. (2022). Dataset of traffic accidents in
-  motorcyclists in Bogotá, Colombia. Data in Brief, 43, Article 108461.
-  \url{https://doi.org/10.1016/j.dib.2022.108461}
-
-\bibitem[Vargas Montero(2022)]{vargas2022}
-Vargas Montero, F. (2022). Análisis de datos de accidentalidad vial de
-  la ciudad de Bogotá a partir de datos abiertos y datos obtenidos desde
-  redes sociales {[}Trabajo de grado, Universidad Nacional de
-  Colombia{]}. \url{https://repositorio.unal.edu.co/handle/unal/81571}
-
-\bibitem[Bejar Gladkowski(2023)]{bejar2023}
-Bejar Gladkowski, A. A. (2023). Análisis predictivo de accidentes de
-  tráfico en la ciudad de Madrid {[}Trabajo de fin de grado, Universitat
-  Oberta de Catalunya{]}.
-  \url{https://openaccess.uoc.edu/handle/10609/147306}
-
-\bibitem[Zhang et al.(2023)]{zhang2023}
-Zhang, Y., Zhu, F., Li, Q., Qiu, Z., \& Xie, Y. (2023). Exploring
-  spatiotemporal patterns of expressway traffic accidents based on
-  density clustering and Bayesian network. ISPRS International Journal
-  of Geo-Information, 12(2), Article 73.
-  \url{https://doi.org/10.3390/ijgi12020073}
+\bibitem[OpenStreetMap(s.f.)]{osm}
+OpenStreetMap contributors. (s.f.). OpenStreetMap. Datos cartográficos bajo ODbL.
+Fondo consultado el 5 de noviembre de 2026.
+\url{https://www.openstreetmap.org/copyright}
 
 \bibitem[Ordoñez Cueto y Fernández Ebratt(2025)]{ordonez2025}
 Ordoñez Cueto, J. L., \& Fernández Ebratt, L. V. (2025). Diseño de un
@@ -1667,26 +2151,18 @@ Ordoñez Cueto, J. L., \& Fernández Ebratt, L. V. (2025). Diseño de un
   Universidad Nacional Abierta y a Distancia{]}.
   \url{https://repository.unad.edu.co/handle/10596/67670}
 
-\bibitem[Ester et al.(1996)]{ester1996}
-Ester, M., Kriegel, H.-P., Sander, J., \& Xu, X. (1996).
-A density-based algorithm for discovering clusters in large spatial databases with noise.
-Proceedings of KDD-96 (pp.~226--231). AAAI Press.
-\url{https://cdn.aaai.org/KDD/1996/KDD96-037.pdf}
+\bibitem[Ospina-Mateus et al.(2022)]{ospina2022}
+Ospina-Mateus, H., Berrio García, S., Quintana Jiménez, L., \&
+  Salas-Navarro, K. (2022). Dataset of traffic accidents in
+  motorcyclists in Bogotá, Colombia. Data in Brief, 43, Article 108461.
+  \url{https://doi.org/10.1016/j.dib.2022.108461}
 
-\bibitem[Han et al.(2000)]{han2000}
-Han, J., Pei, J., \& Yin, Y. (2000). Mining frequent patterns without candidate generation.
-Proceedings of ACM SIGMOD (pp.~1--12).
-\url{https://doi.org/10.1145/342009.335372}
-
-\bibitem[SciPy(s.f.)]{scipy}
-SciPy. (s.f.). Chi2\_contingency. Documentación oficial. Consultada el 5 de noviembre de 2026.
-\url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html}
-
-\bibitem[statsmodels(s.f.)]{statsmodels}
-statsmodels. (s.f.). Chisquare\_effectsize y proportions\_ztest. Documentación oficial.
-Consultada el 5 de noviembre de 2026.
-\url{https://www.statsmodels.org/stable/generated/statsmodels.stats.gof.chisquare_effectsize.html}
-\url{https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportions_ztest.html}
+\bibitem[Sathiyanathan y Warnajith(2024)]{sathiyanathan2024}
+Sathiyanathan, R., \& Warnajith, N. (2024). Integration of k-means
+  clustering and association rule mining for road safety analysis. In
+  2024 International Conference on Smart Computing and Systems
+  Engineering (SCSE) (pp.~1--7). IEEE.
+  \url{https://doi.org/10.1109/SCSE61872.2024.10550547}
 
 \bibitem[scikit-learn(s.f.)]{sklearn}
 scikit-learn. (s.f.). Clustering y silhouette\_score. Documentación oficial.
@@ -1694,10 +2170,41 @@ Consultada el 5 de noviembre de 2026.
 \url{https://scikit-learn.org/stable/modules/clustering.html}
 \url{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html}
 
-\bibitem[OpenStreetMap(s.f.)]{osm}
-OpenStreetMap contributors. (s.f.). OpenStreetMap. Datos cartográficos bajo ODbL.
-Fondo consultado el 5 de noviembre de 2026.
-\url{https://www.openstreetmap.org/copyright}
+\bibitem[SciPy(s.f.)]{scipy}
+SciPy. (s.f.). Chi2\_contingency. Documentación oficial. Consultada el 5 de noviembre de 2026.
+\url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html}
+
+\bibitem[Secretaría Distrital de Movilidad(s.f.)]{sdm2024}
+Secretaría Distrital de Movilidad. (s.f.). \emph{Anuario de siniestralidad vial 2024}
+[Conjunto de datos]. Datos Abiertos Bogotá.
+\url{https://datosabiertos.bogota.gov.co/dataset/anuario-siniestralidad}
+
+\bibitem[Shahin et al.(2021)]{shahin2021}
+Shahin, M., et al.~(2021). Cluster-based association rule mining for
+  an intersection accident dataset. In 2021 International Conference on
+  Computing, Electronic and Electrical Engineering (ICE Cube)
+  (pp.~1--6). IEEE.
+  \url{https://doi.org/10.1109/ICECube53880.2021.9628206}
+
+\bibitem[statsmodels(s.f.)]{statsmodels}
+statsmodels. (s.f.). Chisquare\_effectsize y proportions\_ztest. Documentación oficial.
+Consultada el 5 de noviembre de 2026.
+\url{https://www.statsmodels.org/stable/generated/statsmodels.stats.gof.chisquare_effectsize.html}
+\url{https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportions_ztest.html}
+
+\bibitem[Vargas Montero(2022)]{vargas2022}
+Vargas Montero, F. (2022). Análisis de datos de accidentalidad vial de
+  la ciudad de Bogotá a partir de datos abiertos y datos obtenidos desde
+  redes sociales {[}Trabajo de grado, Universidad Nacional de
+  Colombia{]}. \url{https://repositorio.unal.edu.co/handle/unal/81571}
+
+\bibitem[Zhang et al.(2023)]{zhang2023}
+Zhang, Y., Zhu, F., Li, Q., Qiu, Z., \& Xie, Y. (2023). Exploring
+  spatiotemporal patterns of expressway traffic accidents based on
+  density clustering and Bayesian network. ISPRS International Journal
+  of Geo-Information, 12(2), Article 73.
+  \url{https://doi.org/10.3390/ijgi12020073}
+
 \end{thebibliography}
 
 \end{document}
