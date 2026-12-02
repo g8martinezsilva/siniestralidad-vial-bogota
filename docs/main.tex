@@ -462,8 +462,11 @@ otras ciudades o periodos.
 \hypertarget{hipuxf3tesis}{%
 \subsection{Hipótesis}\label{hipuxf3tesis}}
 
-Las tres ideas de la síntesis del estado del arte se
-formulan como hipótesis estadísticas, cada una con su prueba.
+La hipótesis general plantea que los siniestros registrados en 2024 en
+los diez corredores seleccionados presentan patrones espaciales,
+temporales y diferencias según la participación de motocicletas. Esta
+proposición se operacionaliza en tres hipótesis sustantivas y cuatro
+contrastes estadísticos: H1, H2a, H2b y H3.
 
 \textbf{H1. Concentración espacial.}
 \begin{itemize}
@@ -479,17 +482,29 @@ formulan como hipótesis estadísticas, cada una con su prueba.
   proporcionales a la longitud de cada corredor.
 \end{itemize}
 
-\textbf{H2. Franja horaria y gravedad.}
+\textbf{H2a. Franja horaria y gravedad.}
 \begin{itemize}
 \tightlist
 \item
   $H_0$: la gravedad del siniestro (solo daños, con heridos o con
-  muertos) es independiente de la franja horaria y del tipo de día
+  muertos) es independiente de la franja horaria.
+\item
+  $H_1$: existe asociación entre la franja horaria y la gravedad del
+  siniestro.
+\item
+  Prueba: chi-cuadrado de independencia, con V de Cramér como tamaño del
+  efecto.
+\end{itemize}
+
+\textbf{H2b. Tipo de día y gravedad.}
+\begin{itemize}
+\tightlist
+\item
+  $H_0$: la gravedad del siniestro es independiente del tipo de día
   (entre semana o fin de semana).
 \item
-  $H_1$: la gravedad depende de la franja horaria y del tipo de día; las
-  noches de fin de semana presentan mayor proporción de siniestros
-  graves.
+  $H_1$: existe asociación entre el tipo de día y la gravedad del
+  siniestro.
 \item
   Prueba: chi-cuadrado de independencia, con V de Cramér como tamaño del
   efecto.
@@ -508,44 +523,90 @@ formulan como hipótesis estadísticas, cada una con su prueba.
   momios con intervalo de confianza del 95 \%.
 \end{itemize}
 
-Se rechaza $H_0$ cuando el p-valor es menor que 0,05, con corrección de
-Bonferroni por realizar varias pruebas. Como en una base grande casi
-cualquier diferencia resulta significativa, cada resultado se interpreta
-junto con su tamaño del efecto: V de Cramér para las tablas de
-independencia y w de Cohen para la bondad de ajuste de H1, ambos con
-los umbrales 0,1 pequeño, 0,3 mediano y 0,5 grande.
+En los cuatro contrastes principales (H1, H2a, H2b y H3) se controla el
+error familiar mediante Bonferroni: con $\alpha=0{,}05$, se rechaza
+$H_0$ si el p-valor ajustado es menor que 0,05, equivalente a comparar
+cada p-valor sin ajustar con 0,0125. Las comparaciones complementarias
+se reportan como exploratorias y no se incorporan a esa familia de
+pruebas. Cada resultado se interpreta junto con su tamaño del efecto: V
+de Cramér para las tablas de independencia y $w$ de Cohen para la
+bondad de ajuste de H1. Se usan como referencias los umbrales 0,1
+(pequeño), 0,3 (mediano) y 0,5 (grande); estos umbrales se interpretan
+con cautela y de acuerdo con el contexto del análisis.
 
 \hypertarget{poblaciuxf3n-y-muestra}{%
 \subsection{Población y muestra}\label{poblaciuxf3n-y-muestra}}
 
-Los datos provienen de la base de siniestros viales de Bogotá del SIMUR,
-construida a partir del IPAT. La unidad de análisis es el siniestro
-vial, es decir, cada registro de esa base; para H3 se utilizan los
-indicadores de participación de motocicleta que trae cada siniestro.
+\textbf{Unidad de análisis.} Cada registro corresponde a un siniestro
+vial reportado en la base del Anuario de Siniestralidad 2024 del Sistema
+Integrado de Información sobre Movilidad Urbana Regional (SIMUR),
+construida a partir del Informe Policial de Accidente de Tránsito
+(IPAT). Para H3 se utiliza el indicador de participación de motocicleta
+registrado para cada siniestro.
 
-La población objetivo son los siniestros viales ocurridos en los
-corredores principales de Bogotá, y la población accesible, los
-siniestros de 2024 registrados en la base del SIMUR en los diez
-corredores con mayor número de registros ese año. Se incluyen los
-registros con fecha y hora válidas, corredor identificable, coordenadas
-dentro de la ventana geográfica de Bogotá y gravedad registrada; se excluyen los duplicados y los
-que tengan fechas, horas o coordenadas inválidas.
+\textbf{Población.} La población objetivo está formada por los
+siniestros ocurridos en 2024 en los principales corredores viales de
+Bogotá. Para seleccionar los corredores se parte de todos los registros
+de 2024 incluidos en la base pública del SIMUR que satisfacen los
+criterios de calidad y georreferenciación. La población accesible para
+el análisis corresponde a los registros elegibles que, una vez
+seleccionados los diez corredores con mayor conteo, quedan asignados a
+uno de ellos.
 
-La selección se hace en dos etapas. En la primera, los corredores se
-eligen mediante un muestreo no probabilístico por criterio: se toman los
-diez con mayor número de siniestros en 2024, porque son los de mayor
-interés para la prevención. En la segunda, dentro de esos corredores se
-trabaja con un censo, es decir, con todos los siniestros que cumplen los
-criterios de inclusión. La base completa está disponible sin costo, así
-que tomar todos los datos posibles aprovecha toda la información y evita
-el error de muestreo. Tras la depuración, el tamaño final es
-$N=3.624$ siniestros.
+\textbf{Marco muestral.} Se utilizó el conjunto de datos \emph{Base
+Anuario de Siniestralidad 2024}, publicado en Datos Abiertos Bogotá por
+la Secretaría Distrital de Movilidad, en particular la hoja de
+siniestros del archivo fuente \texttt{base-anuario-de-siniestralidad-2024.xlsx}
+\citep{sdm2024}. El marco comprende los registros disponibles en esa
+fuente al momento de descargarla; por tanto, no incluye siniestros no
+reportados o ausentes de la base.
+
+\textbf{Criterios de inclusión y exclusión.} Se conservaron registros
+con fecha válida de 2024, hora válida, coordenadas dentro de la ventana
+geográfica definida para Bogotá, gravedad identificable y al menos una
+vía reconocible en la dirección. Se eliminaron duplicados y registros
+que incumplían cualquiera de esos criterios. La asignación a corredor
+se hizo a partir de la vía principal y, cuando correspondía, de la vía
+que cruza; si ambas eran corredores seleccionados, el siniestro se
+asignó solo a la vía principal para evitar contarlo dos veces.
+
+\textbf{Muestra y método de selección.} La selección tuvo dos etapas.
+Primero se aplicó un muestreo no probabilístico por criterio para elegir
+los diez corredores con más registros de siniestros en 2024. Después se
+incluyeron todos los siniestros elegibles asignados a esos corredores;
+esta segunda etapa es censal, no probabilística. En consecuencia, la
+muestra analítica representa el total de registros elegibles de los
+diez corredores seleccionados, no una muestra aleatoria de todos los
+corredores o de todos los siniestros de Bogotá.
+
+\textbf{Tamaño de la muestra.} Tras depurar la base y aplicar los
+criterios de selección, se analizaron $n=3.624$ siniestros. Como se
+incluyeron todos los registros elegibles del marco analítico, $n=N$ para
+esa población accesible. No se calculó un tamaño muestral mediante una
+fórmula de muestreo probabilístico, porque no se extrajo una fracción de
+la población.
+
+\textbf{Error de muestreo y alcance.} Al realizar un censo de los
+registros elegibles de la población accesible, el error de muestreo por
+selección dentro de ese marco es cero; no corresponde reportar un margen
+de error muestral ni aplicar corrección por población finita. Esto no
+significa que los datos estén libres de error: pueden existir
+subregistro, errores de clasificación o georreferenciación y cambios en
+la calidad del IPAT/SIMUR. Además, seleccionar los diez corredores por
+su conteo observado en el mismo año analizado condiciona los resultados
+a esa selección. Por ello, los contrastes se interpretan como evidencia
+exploratoria para los registros y corredores incluidos, no como
+estimaciones generalizables automáticamente a toda Bogotá ni como
+pruebas de causalidad. Los p-valores se entienden bajo los modelos
+estadísticos especificados y no como una medida del error de muestreo
+del censo.
 
 \hypertarget{variables}{%
 \subsection{Variables}\label{variables}}
 
-La selección final de variables dependerá de la estructura y
-completitud de la base. Las previstas, y su papel en las hipótesis, son:
+Las variables analizadas se definieron de acuerdo con su disponibilidad
+y completitud en la base depurada. Sus dimensiones y papel en las
+hipótesis se resumen a continuación:
 
 \begingroup
 \begin{longtable}{@{}L{0.18}L{0.38}L{0.19}L{0.25}@{}}
